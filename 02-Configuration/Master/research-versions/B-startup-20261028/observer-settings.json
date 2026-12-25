@@ -1,0 +1,23 @@
+{
+  "extra_env_template": {
+    "NR_RENEW_DIR": "{RUN_DIR}/diag",
+    "NR_TB_DIR": "{RUN_DIR}/tb",
+    "LD_DEBUG": "libs",
+    "NS_LOG": "*=level_warn|prefix_time|prefix_node|prefix_func|prefix_level:NrUeRrc=level_info|prefix_time|prefix_node|prefix_func|prefix_level:UdpClient=level_info|prefix_time|prefix_node|prefix_func|prefix_level:PacketSink=level_info|prefix_time|prefix_node|prefix_func|prefix_level:LeoLinkExample=level_info|prefix_time|prefix_node|prefix_func|prefix_level",
+    "NR_RX_DIAG_FILE": "{RUN_DIR}/rx-passive.csv",
+    "NR_STARTUP_DIAG_FILE": "{RUN_DIR}/startup.csv"
+  },
+  "startup_window_ns": [
+    0,
+    1000000000
+  ],
+  "rx_passive_window_ns": [
+    5362000000,
+    5364000000
+  ],
+  "rx_passive_node": 6,
+  "observerMode": "full-pass",
+  "observerElevationBoundaryDeg": 10,
+  "encoding": "same tested FIFO->gzip streaming level1; no extra radio queries/RNG/events",
+  "do_not_remove_or_optimize": true
+}

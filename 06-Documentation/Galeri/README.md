@@ -1,6 +1,6 @@
 # Galeri hasil simulasi · Bab IV
 
-[Beranda](../../README.md) · [Indeks](../Indeks/PANDUAN-INDEKS.md) · [Kamus data](../KAMUS-DATA.md) · [Program](../PANDUAN-PROGRAM.md)
+[Beranda](../../README.md) · [Indeks](../../07-Provenance/Indeks/PANDUAN-INDEKS.md) · [Kamus data](../KAMUS-DATA.md) · [Program](../PANDUAN-PROGRAM.md) · [Data mentah](../RAW-DATA-GUIDE.md) · [Skenario](../../03-Simulation-Scripts/README.md) · [Pengolahan](../../05-Data-Processing/README.md)
 
 Delapan gambar pilihan memperkenalkan tiga pengujian. Indeks di bawah memuat seluruh 24 PNG dalam resolusi penuh. Tabel dan contoh kasus membantu penelusuran. Keterkaitan itu tidak membuktikan input persis skrip pembentuk gambar.
 
@@ -105,4 +105,4 @@ Pilih nomor untuk membuka PNG asli. ★ menandai gambar pilihan. Pada **4.21 dan
 | [4.23](Media/Bab-IV/gambar-4-23.png) | 3 | Jain’s Fairness Index menurut Indeks MCS dan Status HARQ pada Elevasi 10°–90° |
 | [4.24](Media/Bab-IV/gambar-4-24.png) ★ | 3 | Proporsi Pengiriman Ulang Blok Downlink menurut Indeks MCS dan Status HARQ pada Elevasi 10°–90° |
 
-[Kembali ke beranda](../../README.md)
+[Lampiran metodologis · Empat grafik historis P1](../../05-Data-Processing/README.md) · [Kembali ke beranda](../../README.md)

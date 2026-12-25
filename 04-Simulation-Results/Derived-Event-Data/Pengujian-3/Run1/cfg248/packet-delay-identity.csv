@@ -1,0 +1,3 @@
+ue,sequence,tx_ns,rx_ns,delay_ns,window,tx_uid,rx_uid,identity
+23,84,5032000000,5139211520,107211520,active,7703,7703,UE+SeqTs.sequence+exact_source_timestamp; UIDnotrequiredsame
+6,106,6088000000,6194126486,106126486,active,9666,9666,UE+SeqTs.sequence+exact_source_timestamp; UIDnotrequiredsame

@@ -1,0 +1,17 @@
+# Definisi RM1 replikasi 1
+
+Aplikasi: sumber[1,9), sink hingga10s, UDP1200B, interval aktual96ms. 84paket perUE/run memberi offered finite-window0.1008Mbps; laju dari interval0.1Mbps. Goodput=Rx[1,9)×9600/8s; drain[9,10) terpisah. Delay=Rx−SeqTsTimestamp; tanpa sampel NA/null, bukan0. Identitas UE/master+sequence+timestamp, bukan pasangan terdekat. Fairness satuUE tidak dianalisis.
+
+BLER pertama=NACK pada NDI1/decode NDI1. BLER seluruhattempt=NACK semua/semua decode, termasukretx; denominator dan jendela sampai10s dicatat. Statistik perbin1s ada pada analysis-v2/per-second.csv. SINR dan CQI sampel trace DLdata BWP0 pada[1,9), rata-rata perdecode, bukan time-average atau effectiveSINR. CQI NA bila tanpa sampel. TBLER prediksi berbeda dari BLER empiris; keduanya tersimpan.
+
+propagation_loss_db = −propagationGainDb yang SUDAH dihitung di jalur SpectrumChannel. Ini seluruh hasil model propagasi skalar yang dikonfigurasi: GetLoss sesuai LOS/NLOS (termasuk komponen NTN di model), shadowing jika aktif, penetrasi/O2I jika berlaku. Bukan FSPL saja, tidak memisahkan setiap komponen individual. Tidak mencakup gain antena dan fading/MIMO tahap berikutnya. Collector hanya membaca argumen trace Gain, tanpa pemanggilan ulang CalcRxPower, channel condition, channel matrix, RNG atau event.
+
+tx_antenna_gain_db dan rx_antenna_gain_db adalah komponen pada TAHAP SKALAR trace Gain. Pada fixture ini keduanya0dB. Ini bukan pengukuran total gain antena Airy/array: GetElementFieldPattern dan beamforming bekerja pada jalur spektral berikutnya. Gain efektif seluruh jalur MIMO bukan satu kolom terpisah yang terbukti di sini dan tidak diisi0. combined_attenuation_db=propagation_loss_db−tx_scalar_gain−rx_scalar_gain, juga sebelum fading spektral. Kesamaan kedua kolom loss pada fixture ini dijelaskan oleh gain skalar0, bukan penghapusan antena. Toleransi identitas komponen1e-10dB ditetapkan sebelum run; maksimum teramati0.
+
+Populasi pathloss: seluruh query Gain DL menujuUE, mencakup kontrol dan data, bukan hanya TBdecode. Mean dan rentang dibatasi[1,9), n sampel diberikan. Geometri actual-range adalah t0 ditambah query Gain runtime; sampling event-dependent, bukan ekstrem kontinu. Jendela sumber/drain dan preflight10ms tersedia sebagai pembanding terpisah.
+
+geometric_delay_ns adalah jarak/c pada waktu callback ARRIVAL. radio_arrival_delay adalah time_query−signal_tx_ns dengan identitas signal/link, mencerminkan delay kanal aktual; tidak disamakan dengan akhir decode/aplikasi. Karena satelit bergerak dan model delay dievaluasi pada TX, nilai d/c saatarrival dapat sedikit berbeda. Tidak ada clamp/toleransi untuk memaksakan keduanya sama.
+
+Doppler fisik orde pertama fD=−fc/c·range_rate berasal dari koordinat native trajectory dan master0 yang sama:fc2GHzDL/1.81GHzUL,c299792458m/s, FD10ms versus20ms,1001sampel0–10s. Ini pembanding geometri yang telah disimpan, bukan log perubahan fase native, residual CFO/ICI atau ephemeris nyata. Kontrak input yang sama dan tinggi1.5m diperiksa. Tidak mengklaim kanal waktu-identik antarelevasi karena nativequery-driven.
+
+Validator dinamis membaca jumlahUE dan mapping aktual, interval/payload/waktu generator aktual, mencocokkannya terhadap konfigurasi. Pemeriksaan lineage TB/history/feedback/release tetap; expected diperiksa saatdecode, bukan diwajibkan sebelumStartRx. Semua status/hasil disimpan setelah tiaprun. Error model UE DL terbentuk terverifikasi; model dormant hanya configured, tidak dipaksa dibuat.

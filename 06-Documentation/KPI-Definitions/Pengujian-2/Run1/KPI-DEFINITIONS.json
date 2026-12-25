@@ -1,0 +1,76 @@
+{
+  "application_delay": {
+    "original_fields": [
+      "metrics.json:active_delay",
+      "RM2-summary.json/MAIN-KPI-SUMMARY.json:application_active_delay"
+    ],
+    "unit": "milliseconds; raw difference is ns divided by1e6",
+    "formula": "d=RX.time_ns-RX.source_time_ns; RX matches own TX by(UE,sequence) and exact TX timestamp; UID need not be identical",
+    "cohort": "actual TX in[1,9)s, UDP1200bytes",
+    "active_population": "received packets with RX timestamp in[1,9)s, all UE pooled; not all transmitted packets",
+    "drain_population": "received TX-cohort packets after sourceStop9s before simulation stop10s; separate from active",
+    "summary": "packet-weighted mean, median, p95 nearest-rank ceil(0.95*n)-1, min/max; no-sample valuesNone",
+    "not_equal_to": [
+      "mean of per-UE mean delays without RX weighting",
+      "one-way propagation-only delay",
+      "delay for packets never received by stop",
+      "mean including drain"
+    ],
+    "recompute_inputs": [
+      "application-events.csv identity-bound TX/RX",
+      "analysis-v2[-final]/packet-delay-identity.csv"
+    ],
+    "existing_summary_available_conditions": 108
+  },
+  "resource_utilization": {
+    "original_fields": [
+      "metrics.json:active_data_allocation_utilization",
+      "RM2-summary.json/MAIN-KPI-SUMMARY.json:resource_allocation_utilization"
+    ],
+    "unit": "dimensionless fraction; multiply100 only for percent display",
+    "formula": "sum(allocated_RB_symbols)/sum(available_RBs*data_opportunity_symbols) over gNB DL BWP0 active slots",
+    "window": "[1,9)s; 8000slots at1ms mu0",
+    "denominator_this_profile": 16640000,
+    "denominator_factors": [
+      8000,
+      160,
+      13
+    ],
+    "not_equal_to": [
+      "successful packet efficiency",
+      "channel/SINR utilization",
+      "UL utilization",
+      "allocated symbols alone divided by all14symbols",
+      "only used/connected UE slots"
+    ],
+    "separate_metrics": [
+      "new_waveform_utilization",
+      "retx_waveform_utilization"
+    ],
+    "notes": "allocation counts and actual waveform resource counts remain distinct, especially NULL/EMPTY/censored/aborted/tail. Do not fill missing waveform data with0.",
+    "recompute_inputs": [
+      "saved per-second.csv:allocated_RB_symbols/opportunity_RB_symbols bins1..8",
+      "dl-slot-resources.csv if needed; own-run fields, not fullband guessed from TB rows"
+    ],
+    "existing_summary_available_conditions": 108
+  },
+  "Jain_fairness": {
+    "original_field": "Jain_active_all_UE",
+    "unit": "dimensionless",
+    "formula": "(sum_i g_i)^2/(N*sum_i g_i^2), g_i=active_goodput_Mbps_i",
+    "window": "same RX active[1,9)s and TX cohort[1,9)s as goodput,8s denominator",
+    "population": "all N intended UE including UE with measured0goodput",
+    "zero_denominator": "None/NA, not0",
+    "not_equal_to": [
+      "Jain from Rx_packets until10s",
+      "Jain only among receiving UE",
+      "mean of fairness-per-second values"
+    ],
+    "recompute_inputs": [
+      "canonical per-UE active_goodput_Mbps or active RX counts, with all N rows"
+    ],
+    "stored_values": 66,
+    "missing_but_recomputable": 42,
+    "audit_computes_missing_values": false
+  }
+}

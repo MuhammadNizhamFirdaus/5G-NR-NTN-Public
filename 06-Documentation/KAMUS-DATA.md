@@ -1,8 +1,8 @@
 # Kamus data dan asal tabel
 
-[Beranda](../README.md) · [Galeri](Galeri/README.md) · [Indeks](Indeks/PANDUAN-INDEKS.md) · [Program](PANDUAN-PROGRAM.md)
+[Beranda](../README.md) · [Galeri](Galeri/README.md) · [Indeks](../07-Provenance/Indeks/PANDUAN-INDEKS.md) · [Program](PANDUAN-PROGRAM.md) · [Data mentah](RAW-DATA-GUIDE.md) · [Skenario](../03-Simulation-Scripts/README.md) · [Pengolahan](../05-Data-Processing/README.md)
 
-Mulailah dari [indeks eksekusi](Indeks/INDEKS-EKSEKUSI.csv). P1, P2 dan P3 berarti Pengujian 1, 2 dan 3. Satu kasus merujuk satu konfigurasi pada satu replikasi dalam suatu pengujian. Tabel per UE memerinci terminal dalam kasus itu. Ringkasan JSON menyimpan statistik kasus. Urutan peristiwa per paket dan per blok tidak dapat dipulihkan dari ringkasan.
+Mulailah dari [indeks eksekusi](../07-Provenance/Indeks/INDEKS-EKSEKUSI.csv). P1, P2 dan P3 berarti Pengujian 1, 2 dan 3. Satu kasus merujuk satu konfigurasi pada satu replikasi dalam suatu pengujian. Tabel per UE memerinci terminal dalam kasus itu. Ringkasan JSON menyimpan statistik kasus. Untuk menelusuri peristiwa individual, gunakan [sampel trace](RAW-DATA-GUIDE.md) pada kasus yang tersedia.
 
 ## Enam rekap turunan
 

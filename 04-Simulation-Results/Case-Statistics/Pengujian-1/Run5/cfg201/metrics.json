@@ -1,0 +1,219 @@
+{
+  "case": "r5-e50",
+  "passed": true,
+  "violations": [],
+  "resource_split_contract": "Actual EXPECTED_ACTUAL_FIELDS RB bitmap count for each identical attempt, not fullband160 assumption; reshape retx may occupy fewerRBs and more symbols.",
+  "RB_count_hist": [
+    {
+      "type": "new",
+      "RBs": 160,
+      "count": 85
+    },
+    {
+      "type": "retx",
+      "RBs": 80,
+      "count": 27
+    },
+    {
+      "type": "retx",
+      "RBs": 120,
+      "count": 18
+    },
+    {
+      "type": "retx",
+      "RBs": 60,
+      "count": 2
+    },
+    {
+      "type": "retx",
+      "RBs": 160,
+      "count": 1
+    },
+    {
+      "type": "retx",
+      "RBs": 96,
+      "count": 3
+    }
+  ],
+  "slot_trace_missing_indices": [
+    1
+  ],
+  "active_opportunity_coverage_complete": true,
+  "requested_aggregate_Mbps": 0.1,
+  "actual_interval_ns": "96000000",
+  "interval_rate_aggregate_Mbps": 0.1,
+  "finite_window_offered_Mbps": 0.1008,
+  "Tx_packets": 84,
+  "Rx_active_packets": 79,
+  "Rx_drain_packets": 0,
+  "Rx_total_packets": 79,
+  "not_received_at_stop": 5,
+  "active_goodput_Mbps": 0.0948,
+  "active_goodput_1188byte_useful_Mbps": 0.093852,
+  "active_delay": {
+    "n": 79,
+    "mean_ms": 16.21468634177215,
+    "p50_ms": 5.894817,
+    "p95_ms": 105.842199,
+    "min_ms": 5.734673,
+    "max_ms": 116.954559
+  },
+  "drain_delay": {
+    "n": 0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "min_ms": null,
+    "max_ms": null
+  },
+  "active_data_allocation_utilization": 0.0035576923076923077,
+  "active_new_waveform_utilization": 0.0023461538461538463,
+  "active_retx_waveform_utilization": 0.0012115384615384616,
+  "end_scheduler_queue_bytes": 0,
+  "end_queue_observed_rnti_count": 1,
+  "queue_regular_totals": {
+    "0": null,
+    "1": null,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0
+  },
+  "decode_attempts": 136,
+  "empirical_BLER_all_attempts": 0.4117647058823529,
+  "empirical_BLER_new": 0.38823529411764707,
+  "mean_predicted_TBLER": 0.41053499093695395,
+  "TB_event_counts": {
+    "CONNECTION_CREATE": 2,
+    "RECEIVER_RNTI": 3,
+    "ALLOC_NEW": 85,
+    "DCI_GNB_CREATE": 136,
+    "DATA_TX": 136,
+    "DCI_UE_RX": 136,
+    "EXPECTED_REQUEST": 136,
+    "EXPECTED_ACTUAL_FIELDS": 136,
+    "EXPECTED_INSTALLED": 136,
+    "DATA_START_RX": 136,
+    "HISTORY_RESET_NEW": 85,
+    "RAW_HISTORY_CLEAR": 170,
+    "DECODE_ACTUAL_FIELDS": 136,
+    "PRE_DECODE": 136,
+    "DECODE_ACK": 80,
+    "FEEDBACK_CREATE_ACK": 80,
+    "HISTORY_RESET_END": 85,
+    "END_RX": 136,
+    "FEEDBACK_UE_TX": 136,
+    "FEEDBACK_GNB_PHY": 136,
+    "FEEDBACK_MAC": 136,
+    "FEEDBACK_SCHEDULER": 136,
+    "RELEASE_ACK": 80,
+    "DECODE_NACK": 56,
+    "FEEDBACK_CREATE_NACK": 56,
+    "HISTORY_UPDATE": 51,
+    "RAW_HISTORY_APPEND": 51,
+    "DCI_IDENTITY_COPY": 51,
+    "ALLOC_RETX": 51,
+    "RELEASE_MAX_RV": 5
+  },
+  "MCS_hist_TX": {
+    "0": 2,
+    "11": 1,
+    "12": 1,
+    "14": 16,
+    "15": 6,
+    "17": 38,
+    "18": 13,
+    "19": 28,
+    "20": 20,
+    "21": 5,
+    "22": 6
+  },
+  "RV_hist_TX": {
+    "0": 85,
+    "1": 33,
+    "2": 9,
+    "3": 9
+  },
+  "renewal_queries": 2634,
+  "renewal_drawn_queries": 2498,
+  "orientation": [
+    {
+      "direction": "DL",
+      "isSameDir": "1",
+      "isReverse": "0",
+      "count": 2372
+    },
+    {
+      "direction": "UL",
+      "isSameDir": "0",
+      "isReverse": "0",
+      "count": 262
+    }
+  ],
+  "connected_final": 1,
+  "RLF": 0,
+  "receiving_UEs": 1,
+  "warnings": [
+    {
+      "text": "O2I loss for high-speed (>120 km/h) transit and satellites not implemented",
+      "count": 2668,
+      "example": {
+        "line": 751,
+        "text": "+0.000000000s -1 ThreeGppPropagationLossModel:GetO2iVehicularLoss(): [WARN ] O2I loss for high-speed (>120 km/h) transit and satellites not implemented"
+      }
+    },
+    {
+      "text": "Clamping VarTti scheduled +0ns in the past to now, due to a BWP/numerology switch",
+      "count": 173,
+      "example": {
+        "line": 798,
+        "text": "+0.028391120s 1  [ CellId 1, bwpId 1] NrUePhy:EndVarTti(): [WARN ] Clamping VarTti scheduled +0ns in the past to now, due to a BWP/numerology switch"
+      }
+    },
+    {
+      "text": "Control message not supported/expected SRS",
+      "count": 125,
+      "example": {
+        "line": 807,
+        "text": "+0.054928563s 0  [ CellId 1, bwpId 1] NrGnbMac:DoReceiveControlMessage(): [WARN ] Control message not supported/expected SRS"
+      }
+    },
+    {
+      "text": "No allocation for the current slot. Using an empty one",
+      "count": 12,
+      "example": {
+        "line": 762,
+        "text": "+0.000000000s 0  [ CellId 1, bwpId 0] NrGnbPhy:StartSlot(): [WARN ] No allocation for the current slot. Using an empty one"
+      }
+    },
+    {
+      "text": "Packet burst not found for FrameNum:<allocation>",
+      "count": 1,
+      "example": {
+        "line": 796,
+        "text": "+0.028319692s 1  [ CellId 1, bwpId 1] NrPhy:GetPacketBurst(): [WARN ] Packet burst not found for FrameNum: 3 SubFrameNum: 0 SlotNum: 0 at sym 12"
+      }
+    },
+    {
+      "text": "Not sending MSG3. Probably in RRC IDEAL mode.",
+      "count": 1,
+      "example": {
+        "line": 797,
+        "text": "+0.028319692s 1  [ CellId 1, bwpId 1] NrUePhy:UlData(): [WARN ] Not sending MSG3. Probably in RRC IDEAL mode."
+      }
+    }
+  ],
+  "output_bytes_run_directory": 1510967,
+  "limits": [
+    "single seed/run, not capacity or statistical stability",
+    "queue samples are scheduler cached RLC-size estimates, not complete end-to-end queue",
+    "not received by stop includes losses and pending packets, not assumed backlog",
+    "native channel query-driven: load changes renewal and sample path, not MAC-only isolation",
+    "feedback counts here CREATE; actual MAC/PHY/scheduler linkage checked by lifecyclevalidator; tail incomplete staysunverified",
+    "[0,1) connection preparation does not prove AMC convergence"
+  ]
+}

@@ -1,18 +1,18 @@
 # Membaca program dan menyiapkan simulasi
 
-[Beranda](../README.md) · [Galeri](Galeri/README.md) · [Indeks](Indeks/PANDUAN-INDEKS.md) · [Kamus data](KAMUS-DATA.md)
+[Beranda](../README.md) · [Galeri](Galeri/README.md) · [Indeks](../07-Provenance/Indeks/PANDUAN-INDEKS.md) · [Kamus data](KAMUS-DATA.md) · [Data mentah](RAW-DATA-GUIDE.md) · [Skenario](../03-Simulation-Scripts/README.md) · [Pengolahan](../05-Data-Processing/README.md)
 
-**Status program.** Tersedia satu [program utama C++](../01-Source-Code/scratch/ntn-rm1-main.cc) dan 13 berkas pilihan dari perubahan modul NR. Kumpulan ini berguna untuk menelusuri implementasi. Menjalankan simulasi memerlukan pohon simulator lengkap dan revisi yang sesuai dengan kasus. Build dari lingkungan bersih belum diuji.
+**Status program.** Tersedia satu [program utama C++](../01-Source-Code/Base-B-startup-20261028/scratch/ntn-rm1-main.cc) dan 38 berkas pilihan dari modul NR. Kumpulan ini berguna untuk menelusuri implementasi. Menjalankan simulasi memerlukan pohon simulator lengkap dan revisi yang sesuai dengan kasus. Build dari lingkungan bersih belum diuji.
 
 ## Mulai dari satu kasus
 
-1. Pilih [cfg226 Run1](../02-Configuration/Pengujian-3/Run1/cfg226/configuration.json) dan [cfg227 Run1](../02-Configuration/Pengujian-3/Run1/cfg227/configuration.json) pada P3. Lihat [indeks eksekusi](Indeks/INDEKS-EKSEKUSI.csv) untuk mencocokkan nomor replikasi, varian dan ringkasan hasil. Keduanya memakai MCS 6.
+1. Pilih [cfg226 Run1](../02-Configuration/Pengujian-3/Run1/cfg226/configuration.json) dan [cfg227 Run1](../02-Configuration/Pengujian-3/Run1/cfg227/configuration.json) pada P3. Lihat [indeks eksekusi](../07-Provenance/Indeks/INDEKS-EKSEKUSI.csv) untuk mencocokkan nomor replikasi, varian dan ringkasan hasil. Keduanya memakai MCS 6.
 2. Di `ntn-rm1-main.cc`, cari `AddValue` lalu `Parse`. Telusuri `referenceElevationDeg` dan `numUes` untuk skenario. Periksa `useFixedMcs` sebelum membaca `fixedDlMcs`. Pisahkan pengaturan retransmisi `enableHarqReTx` dari pengaturan umpan balik `dlHarqFeedbackDisabled`.
 3. Ikuti konfigurasi perangkat, aplikasi dan pencatatan sampai `Simulator::Run`. Bandingkan [hasil HARQ nonaktif](../04-Simulation-Results/Pengujian-3/Run1/Cases/cfg226/metrics.json) dan [hasil HARQ aktif](../04-Simulation-Results/Pengujian-3/Run1/Cases/cfg227/metrics.json) dengan [rekap P3 Run1](../04-Simulation-Results/Rekap/P3-Run1-KPI.csv). Gunakan [kamus data](KAMUS-DATA.md) untuk membedakan peristiwa transmisi dari hasil dekode.
 
 ## Lingkungan yang diperlukan
 
-Identitas sumber dalam `VERSION` adalah **ns-3 3.48**. Sebutan historis ns-3.45 berasal dari nama direktori. Catatan modul menunjukkan **NR 5G-LENA v5.2 dalam pengembangan** dengan perubahan lokal. Revisi upstream yang sepenuhnya setara belum dipastikan. Lihat [lima varian historis](Indeks/INDEKS-VARIAN.csv) untuk konteks setiap kelompok hasil.
+Identitas sumber dalam `VERSION` adalah **ns-3 3.48**. Sebutan historis ns-3.45 berasal dari nama direktori. Catatan modul menunjukkan **NR 5G-LENA v5.2 dalam pengembangan** dengan perubahan lokal. Revisi upstream yang sepenuhnya setara belum dipastikan. Lihat [lima varian historis](../07-Provenance/Indeks/INDEKS-VARIAN.csv) untuk konteks setiap kelompok hasil.
 
 Untuk menjalankan kasus bila komponen lengkap tersedia, lakukan langkah berikut di lingkungan kerja terpisah.
 
@@ -23,26 +23,59 @@ Untuk menjalankan kasus bila komponen lengkap tersedia, lakukan langkah berikut 
 
 Skrip pengendali batch dan pengolahan historis bergantung pada lingkungan asal atau belum memiliki bukti izin distribusi yang cukup. Edisi ini tidak menyertakan skrip tersebut maupun seluruh trace mentah. Pembaca dapat memeriksa hasil tersimpan tanpa membangun simulator. Kesamaan numerik pada lingkungan lain belum teruji.
 
-## Berkas perubahan terpilih
+## Membandingkan implementasi
 
-Setiap tautan menunjuk berkas utuh pada sisi sesudah perubahan yang tercatat. Subdirektori membedakan asal varian. Berkas penjadwal berasal dari B-startup. Berkas MAC dan PHY lainnya berasal dari varian teardown. Satu program utama yang disertakan tidak mewakili kelima pohon secara lengkap.
+Program utama dipakai bersama. Untuk menafsirkan tabel di bawah, cocokkan nama varian di indeks dengan kolom sebelum dan sesudah. Setiap sisi ditentukan dari nama komponen dan SHA-256 isinya. Jika suatu berkas tidak berubah pada satu transisi, versi yang sama dapat tersimpan pada direktori basis atau varian lain.
 
-| Varian asal | Komponen NR |
-|---|---|
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-gnb-mac.cc](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-gnb-mac.cc) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-gnb-phy.cc](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-gnb-phy.cc) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-harq-phy.cc](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-harq-phy.cc) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-harq-phy.h](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-harq-phy.h) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-interference.cc](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-interference.cc) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-interference.h](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-interference.h) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-phy.cc](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-phy.cc) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-phy.h](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-phy.h) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-spectrum-phy.cc](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-spectrum-phy.cc) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-spectrum-phy.h](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-spectrum-phy.h) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-ue-phy.cc](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-ue-phy.cc) |
-| RM2-teardown-fixedFDD-main-20261101-170614 | [nr-ue-phy.h](../01-Source-Code/RM2-teardown-fixedFDD/contrib/nr/model/nr-ue-phy.h) |
-| B-startup-20261028 | [nr-mac-scheduler-ns3.cc](../01-Source-Code/B-startup/contrib/nr/model/nr-mac-scheduler-ns3.cc) |
+Dari 26 pasangan perubahan yang terdokumentasi, 19 pasangan memiliki kedua sisi di edisi ini. Tujuh pasangan lain tidak disertakan. Gunakan tabel untuk pembacaan per komponen. Tabel ini tidak memuat seluruh pohon sumber.
+
+### RM1-main-20261026 → B-startup-20261028
+
+| Berkas | Versi awal | Versi berikutnya |
+|---|---|---|
+| nr-gnb-phy.cc | [Sebelum](../01-Source-Code/Historical-Variants/RM1-main-20261026/contrib/nr/model/nr-gnb-phy.cc) | [Sesudah](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-gnb-phy.cc) |
+| nr-mac-scheduler-ns3.cc | [Sebelum](../01-Source-Code/Historical-Variants/RM1-main-20261026/contrib/nr/model/nr-mac-scheduler-ns3.cc) | [Sesudah](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-mac-scheduler-ns3.cc) |
+| nr-spectrum-phy.cc | [Sebelum](../01-Source-Code/Historical-Variants/RM1-main-20261026/contrib/nr/model/nr-spectrum-phy.cc) | [Sesudah](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-spectrum-phy.cc) |
+| nr-ue-phy.cc | [Sebelum](../01-Source-Code/Historical-Variants/RM1-main-20261026/contrib/nr/model/nr-ue-phy.cc) | [Sesudah](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-ue-phy.cc) |
+
+### B-startup-20261028 → C-independent-DL-20261029
+
+| Berkas | Versi awal | Versi berikutnya |
+|---|---|---|
+| nr-ue-phy.cc | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-ue-phy.cc) | [Sesudah](../01-Source-Code/Historical-Variants/C-independent-DL-20261029/contrib/nr/model/nr-ue-phy.cc) |
+| nr-ue-phy.h | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-ue-phy.h) | [Sesudah](../01-Source-Code/Historical-Variants/C-independent-DL-20261029/contrib/nr/model/nr-ue-phy.h) |
+
+### C-independent-DL-20261029 → C-admission-observation-20261030
+
+| Berkas | Versi awal | Versi berikutnya |
+|---|---|---|
+| nr-spectrum-phy.cc | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-spectrum-phy.cc) | [Sesudah](../01-Source-Code/Historical-Variants/C-admission-observation-20261030/contrib/nr/model/nr-spectrum-phy.cc) |
+
+### C-admission-observation-20261030 → RM2-teardown-fixedFDD-main-20261101-170614
+
+| Berkas | Versi awal | Versi berikutnya |
+|---|---|---|
+| nr-gnb-mac.cc | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-gnb-mac.cc) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-gnb-mac.cc) |
+| nr-gnb-phy.cc | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-gnb-phy.cc) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-gnb-phy.cc) |
+| nr-harq-phy.cc | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-harq-phy.cc) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-harq-phy.cc) |
+| nr-harq-phy.h | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-harq-phy.h) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-harq-phy.h) |
+| nr-interference.cc | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-interference.cc) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-interference.cc) |
+| nr-interference.h | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-interference.h) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-interference.h) |
+| nr-phy.cc | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-phy.cc) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-phy.cc) |
+| nr-phy.h | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-phy.h) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-phy.h) |
+| nr-spectrum-phy.cc | [Sebelum](../01-Source-Code/Historical-Variants/C-admission-observation-20261030/contrib/nr/model/nr-spectrum-phy.cc) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-spectrum-phy.cc) |
+| nr-spectrum-phy.h | [Sebelum](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-spectrum-phy.h) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-spectrum-phy.h) |
+| nr-ue-phy.cc | [Sebelum](../01-Source-Code/Historical-Variants/C-independent-DL-20261029/contrib/nr/model/nr-ue-phy.cc) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-ue-phy.cc) |
+| nr-ue-phy.h | [Sebelum](../01-Source-Code/Historical-Variants/C-independent-DL-20261029/contrib/nr/model/nr-ue-phy.h) | [Sesudah](../01-Source-Code/Historical-Variants/RM2-teardown-fixedFDD-main-20261101-170614/contrib/nr/model/nr-ue-phy.h) |
+
+## Komponen pelengkap
+
+| Fungsi | Implementasi | Deklarasi |
+|---|---|---|
+| Model sambungan NTN | [nr-ntn-link-models.cc](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-ntn-link-models.cc) | [Header NTN](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-ntn-link-models.h) |
+| Model kesalahan | [nr-eesm-ir-t1.cc](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-eesm-ir-t1.cc) | [Header EESM](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-eesm-ir-t1.h) |
+| Penjadwalan TDMA | [nr-mac-scheduler-tdma-rr.cc](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-mac-scheduler-tdma-rr.cc) | [Header TDMA](../01-Source-Code/Base-B-startup-20261028/contrib/nr/model/nr-mac-scheduler-tdma-rr.h) |
 
 ## Atribusi kode
 
-Implementasi memanfaatkan ns-3 dan modul NR 5G-LENA dari CTTC beserta kontribusi pengembang lain. Kredit, hak cipta dan penanda lisensi tetap ada pada masing-masing berkas. Keempat belas berkas C++ yang disertakan memuat `GPL-2.0-only`. Baca [GNU General Public License versi 2](../01-Source-Code/LICENSES/GPL-2.0-only.txt) untuk ketentuan penggunaan dan distribusinya. Lisensi itu tidak otomatis berlaku atas semua materi lain dalam edisi ini.
+Implementasi menggunakan ns-3 dan modul NR 5G-LENA dari CTTC beserta kontribusi pengembang lain. Kredit pengembang, hak cipta dan penanda lisensi dipertahankan pada berkas terkait. Seluruh 39 berkas C++ dan header yang tersedia memuat `GPL-2.0-only`. Periksa [GNU General Public License versi 2](../01-Source-Code/LICENSES/GPL-2.0-only.txt), [teks ns-3](Simulator-Version/B-startup-20261028/LICENSE) dan [teks modul NR](Simulator-Version/B-startup-20261028/contrib/nr/LICENSE). Atribusi skripsi tidak mengalihkan kepemilikan kode pihak ketiga.
