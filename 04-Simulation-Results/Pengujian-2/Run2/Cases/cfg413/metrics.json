@@ -1,0 +1,302 @@
+{
+  "case": "technical",
+  "censored_resource_bitmaps": [],
+  "active_resource_definition_unchanged": true,
+  "passed": true,
+  "violations": [],
+  "resource_split_contract": "Actual EXPECTED_ACTUAL_FIELDS RB bitmap count for each identical attempt, not fullband160 assumption; reshape retx may occupy fewerRBs and more symbols.",
+  "RB_count_hist": [
+    {
+      "type": "new",
+      "RBs": 160,
+      "count": 52979
+    },
+    {
+      "type": "retx",
+      "RBs": 80,
+      "count": 7193
+    },
+    {
+      "type": "retx",
+      "RBs": 40,
+      "count": 1446
+    },
+    {
+      "type": "retx",
+      "RBs": 160,
+      "count": 4373
+    },
+    {
+      "type": "retx",
+      "RBs": 32,
+      "count": 246
+    },
+    {
+      "type": "retx",
+      "RBs": 64,
+      "count": 20
+    },
+    {
+      "type": "retx",
+      "RBs": 128,
+      "count": 13
+    },
+    {
+      "type": "retx",
+      "RBs": 100,
+      "count": 10
+    },
+    {
+      "type": "retx",
+      "RBs": 120,
+      "count": 9
+    },
+    {
+      "type": "retx",
+      "RBs": 96,
+      "count": 6
+    },
+    {
+      "type": "retx",
+      "RBs": 60,
+      "count": 1
+    }
+  ],
+  "slot_trace_missing_indices": [
+    1
+  ],
+  "active_opportunity_coverage_complete": true,
+  "requested_aggregate_Mbps": 24.0,
+  "actual_interval_ns": "8000000",
+  "interval_rate_aggregate_Mbps": 24.0,
+  "finite_window_offered_Mbps": 24.0,
+  "Tx_packets": 20000,
+  "Rx_active_packets": 18709,
+  "Rx_drain_packets": 126,
+  "Rx_total_packets": 18835,
+  "not_received_at_stop": 1165,
+  "active_goodput_Mbps": 22.4508,
+  "active_goodput_1188byte_useful_Mbps": 22.226292,
+  "active_delay": {
+    "n": 18709,
+    "mean_ms": 36.42756288294404,
+    "p50_ms": 17.322699,
+    "p95_ms": 124.247315,
+    "min_ms": 6.245375,
+    "max_ms": 703.395352
+  },
+  "drain_delay": {
+    "n": 126,
+    "mean_ms": 406.25487119841273,
+    "p50_ms": 445.8239835,
+    "p95_ms": 751.395352,
+    "min_ms": 9.754642,
+    "max_ms": 799.395352
+  },
+  "active_data_allocation_utilization": 0.6767692307692308,
+  "active_new_waveform_utilization": 0.5284519230769231,
+  "active_retx_waveform_utilization": 0.14825,
+  "end_scheduler_queue_bytes": 0,
+  "end_queue_observed_rnti_count": 20,
+  "queue_regular_totals": {
+    "0": null,
+    "1": null,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 21174,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 105920
+  },
+  "decode_attempts": 66296,
+  "empirical_BLER_all_attempts": 0.218700977434536,
+  "empirical_BLER_new": 0.1726344400611563,
+  "mean_predicted_TBLER": 0.21886107066375954,
+  "TB_event_counts": {
+    "CONNECTION_CREATE": 56,
+    "RECEIVER_RNTI": 60,
+    "CONNECTION_RELEASE": 16,
+    "ALLOC_NEW": 52986,
+    "DCI_GNB_CREATE": 66303,
+    "DATA_TX": 66296,
+    "DCI_UE_RX": 66303,
+    "DL_PREPARE": 66303,
+    "EXPECTED_REQUEST": 66303,
+    "EXPECTED_ACTUAL_FIELDS": 66303,
+    "EXPECTED_INSTALLED": 66303,
+    "DL_LEGACY_CALLBACK_IGNORED": 66303,
+    "DATA_START_RX": 66296,
+    "DL_CQI_PDSCH": 66296,
+    "HISTORY_RESET_NEW": 52979,
+    "RAW_HISTORY_CLEAR": 105958,
+    "DECODE_ACTUAL_FIELDS": 66296,
+    "PRE_DECODE": 66296,
+    "DECODE_ACK": 51797,
+    "FEEDBACK_CREATE_ACK": 51797,
+    "HISTORY_RESET_END": 52979,
+    "END_RX": 66296,
+    "DL_PREPARE_CONSUMED": 66296,
+    "FEEDBACK_UE_TX": 66296,
+    "FEEDBACK_GNB_PHY": 66296,
+    "FEEDBACK_MAC": 66296,
+    "FEEDBACK_SCHEDULER": 66399,
+    "RELEASE_ACK": 51797,
+    "DECODE_NACK": 14499,
+    "FEEDBACK_CREATE_NACK": 14499,
+    "HISTORY_UPDATE": 13317,
+    "RAW_HISTORY_APPEND": 13317,
+    "DCI_IDENTITY_COPY": 13317,
+    "ALLOC_RETX": 13317,
+    "RELEASE_MAX_RV": 1182,
+    "DL_DATA_RETURN_NULL_BURST": 7,
+    "EXPECTED_OVERWRITE_UNDECODED": 7,
+    "RELEASE_TIMEOUT": 7
+  },
+  "MCS_hist_TX": {
+    "0": 2710,
+    "1": 139,
+    "2": 111,
+    "3": 126,
+    "4": 140,
+    "5": 134,
+    "6": 249,
+    "7": 125,
+    "8": 280,
+    "9": 376,
+    "10": 377,
+    "11": 824,
+    "12": 492,
+    "13": 2211,
+    "14": 661,
+    "15": 995,
+    "16": 9263,
+    "17": 4494,
+    "18": 21727,
+    "19": 6919,
+    "20": 8476,
+    "21": 2620,
+    "22": 2054,
+    "23": 441,
+    "24": 279,
+    "25": 67,
+    "26": 6
+  },
+  "RV_hist_TX": {
+    "0": 52979,
+    "1": 9146,
+    "2": 2499,
+    "3": 1672
+  },
+  "renewal_queries": 1571042,
+  "renewal_drawn_queries": 906244,
+  "orientation": [
+    {
+      "direction": "DL",
+      "isSameDir": "1",
+      "isReverse": "0",
+      "count": 1498540
+    },
+    {
+      "direction": "UL",
+      "isSameDir": "0",
+      "isReverse": "0",
+      "count": 72502
+    }
+  ],
+  "connected_final": 20,
+  "RLF": 0,
+  "receiving_UEs": 20,
+  "warnings": [
+    {
+      "text": "O2I loss for high-speed (>120 km/h) transit and satellites not implemented",
+      "count": 1571076,
+      "example": {
+        "line": 905,
+        "text": "+0.000000000s -1 ThreeGppPropagationLossModel:GetO2iVehicularLoss(): [WARN ] O2I loss for high-speed (>120 km/h) transit and satellites not implemented"
+      }
+    },
+    {
+      "text": "Clamping VarTti scheduled +0ns in the past to now, due to a BWP/numerology switch",
+      "count": 2495,
+      "example": {
+        "line": 2297,
+        "text": "+0.027927183s 4  [ CellId 1, bwpId 1] NrUePhy:EndVarTti(): [WARN ] Clamping VarTti scheduled +0ns in the past to now, due to a BWP/numerology switch"
+      }
+    },
+    {
+      "text": "Control message not supported/expected SRS",
+      "count": 2493,
+      "example": {
+        "line": 2354,
+        "text": "+0.029928563s 0  [ CellId 1, bwpId 1] NrGnbMac:DoReceiveControlMessage(): [WARN ] Control message not supported/expected SRS"
+      }
+    },
+    {
+      "text": "SN=<n> matches the expected SN but FI=3 contradicts the reassembly state: resynchronising",
+      "count": 407,
+      "example": {
+        "line": 345004,
+        "text": "+1.800673483s 20 NrRlcUm:ReassembleAndDeliver(): [WARN ] SN=245 matches the expected SN but FI=3 contradicts the reassembly state: resynchronising"
+      }
+    },
+    {
+      "text": "SN=<n> matches the expected SN but FI=2 contradicts the reassembly state: resynchronising",
+      "count": 278,
+      "example": {
+        "line": 88421,
+        "text": "+1.164744376s 1 NrRlcUm:ReassembleAndDeliver(): [WARN ] SN=22 matches the expected SN but FI=2 contradicts the reassembly state: resynchronising"
+      }
+    },
+    {
+      "text": "No symbols available for new DL data transmissions.",
+      "count": 112,
+      "example": {
+        "line": 34087,
+        "text": "+1.025000000s 0  [ CellId 1, bwpId 0] NrMacSchedulerNs3:DoScheduleDl(): [WARN ] No symbols available for new DL data transmissions."
+      }
+    },
+    {
+      "text": "Packet burst not found for FrameNum:<allocation>",
+      "count": 27,
+      "example": {
+        "line": 2222,
+        "text": "+0.026998568s 13  [ CellId 1, bwpId 1] NrPhy:GetPacketBurst(): [WARN ] Packet burst not found for FrameNum: 2 SubFrameNum: 9 SlotNum: 0 at sym 0"
+      }
+    },
+    {
+      "text": "Not sending MSG3. Probably in RRC IDEAL mode.",
+      "count": 20,
+      "example": {
+        "line": 2223,
+        "text": "+0.026998568s 13  [ CellId 1, bwpId 1] NrUePhy:UlData(): [WARN ] Not sending MSG3. Probably in RRC IDEAL mode."
+      }
+    },
+    {
+      "text": "No allocation for the current slot. Using an empty one",
+      "count": 11,
+      "example": {
+        "line": 954,
+        "text": "+0.000000000s 0  [ CellId 1, bwpId 0] NrGnbPhy:StartSlot(): [WARN ] No allocation for the current slot. Using an empty one"
+      }
+    },
+    {
+      "text": "The UE for which is scheduled this SRS does not have yet initialized RNTI. RAR message was not received yet.",
+      "count": 1,
+      "example": {
+        "line": 3025,
+        "text": "+0.044857136s 0  [ CellId 1, bwpId 1] NrGnbPhy:UlSrs(): [WARN ] The UE for which is scheduled this SRS does not have yet initialized RNTI. RAR message was not received yet."
+      }
+    }
+  ],
+  "output_bytes_run_directory": 1544971148,
+  "limits": [
+    "single seed/run, not capacity or statistical stability",
+    "queue samples are scheduler cached RLC-size estimates, not complete end-to-end queue",
+    "not received by stop includes losses and pending packets, not assumed backlog",
+    "native channel query-driven: load changes renewal and sample path, not MAC-only isolation",
+    "feedback counts here CREATE; actual MAC/PHY/scheduler linkage checked by lifecyclevalidator; tail incomplete staysunverified",
+    "[0,1) connection preparation does not prove AMC convergence"
+  ]
+}

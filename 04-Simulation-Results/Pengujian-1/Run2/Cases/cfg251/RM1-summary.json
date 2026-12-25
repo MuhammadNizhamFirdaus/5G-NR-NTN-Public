@@ -1,0 +1,125 @@
+{
+  "case": "r2-e60",
+  "run_id": "cfg251-run2",
+  "data_label": "main RM1 replication2, not statistical conclusion",
+  "passed": true,
+  "nominal_t0_deg": 60,
+  "seed": 1,
+  "RngRun": 2,
+  "N": 1,
+  "Tx": 84,
+  "Rx_active": 83,
+  "Rx_drain": 0,
+  "not_received_stop": 1,
+  "goodput_active_Mbps": 0.0996,
+  "BLER_first_attempt": 0.32941176470588235,
+  "BLER_all_attempts": 0.3,
+  "BLER_denominator_window": "all decoded attempts before10s; active-bin counters in analysis-v2/per-second.csv",
+  "decode_attempts": 120,
+  "first_attempt_samples": 85,
+  "PHY_active_window_s": [
+    1,
+    9
+  ],
+  "SINR_active_dB": {
+    "n": 120,
+    "mean": 13.854110916666666,
+    "min": 7.88482,
+    "max": 18.7312
+  },
+  "CQI_active": {
+    "n": 120,
+    "mean": 10.216666666666667,
+    "min": 6.0,
+    "max": 12.0
+  },
+  "propagation_active_db": {
+    "n": 1912,
+    "mean": 157.2315343730786,
+    "min": 152.20425819916176,
+    "max": 162.35147208208957
+  },
+  "tx_gain_active_db": {
+    "n": 1912,
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "rx_gain_active_db": {
+    "n": 1912,
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "combined_attenuation_active_db": {
+    "n": 1912,
+    "mean": 157.2315343730786,
+    "min": 152.20425819916176,
+    "max": 162.35147208208957
+  },
+  "elevation_actual_all_gain_queries_deg": {
+    "n": 2338,
+    "mean": 62.73525469004755,
+    "min": 60.001210871508555,
+    "max": 65.54841725193575
+  },
+  "elevation_actual_active_deg": {
+    "n": 1912,
+    "mean": 62.7314976111801,
+    "min": 60.53496857041507,
+    "max": 64.97248385414603
+  },
+  "geometric_delay_active_ns": {
+    "n": 1912,
+    "mean": 2227145.2834728034,
+    "min": 2188424.0,
+    "max": 2267949.0
+  },
+  "radio_arrival_delay_active_ns": {
+    "n": 1912,
+    "mean": 2227167.452405858,
+    "min": 2188444,
+    "max": 2267973
+  },
+  "application_active_delay_ms": {
+    "n": 83,
+    "mean_ms": 10.751927361445782,
+    "p50_ms": 5.620711,
+    "p95_ms": 15.789258,
+    "min_ms": 5.503827,
+    "max_ms": 105.581488
+  },
+  "physical_Doppler_reference_0to10s": {
+    "nominal_deg": "60",
+    "master_id": "0",
+    "range_rate_min_mps": "-3254.8259559145663",
+    "range_rate_max_mps": "-2694.332629238488",
+    "FD_10ms_vs20ms_max_difference_mps": "0.0001125590642914176",
+    "DL_Doppler_min_Hz": "17974.652512695888",
+    "DL_Doppler_max_Hz": "21713.861500242052",
+    "UL_Doppler_min_Hz": "16267.060523989778",
+    "UL_Doppler_max_Hz": "19651.044657719056",
+    "contract": "-fc/c times derivative of actual stored native ECEF range; first order, not residual CFO or proof native velocity phase is physical"
+  },
+  "physical_Doppler_samples": 1001,
+  "physical_Doppler_step_s": 0.01,
+  "component_sum_max_error_db": 0.0,
+  "component_tolerance_db": 1e-10,
+  "final_connected": 1,
+  "RLF": 0,
+  "warning_counts": {
+    "O2I loss for high-speed (>120 km/h) transit and satellites not implemented": 2620,
+    "Clamping VarTti scheduled +0ns in the past to now, due to a BWP/numerology switch": 126,
+    "Control message not supported/expected SRS": 125,
+    "No allocation for the current slot. Using an empty one": 11,
+    "Packet burst not found for FrameNum:<allocation>": 1,
+    "Not sending MSG3. Probably in RRC IDEAL mode.": 1
+  },
+  "limits": [
+    "Physical Doppler from same native orbit stored ECEF range FD10/20ms; not native phase/CFO penalty",
+    "Propagation is scalar configured model chain including enabled shadowing/condition/other attenuation; excludes antenna and subsequent spectrum/MIMO fading",
+    "PHY Time precision as native trace; no invented samples",
+    "All gain queries include control and data; not TB-only pathloss samples",
+    "Zero receiver UDP alone is not mechanism failure"
+  ]
+}
